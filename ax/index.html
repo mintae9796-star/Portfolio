@@ -1,0 +1,487 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>정민태 · AX 엔지니어 포트폴리오</title><meta name="description" content="현장의 업무 흐름을 시스템으로 설계하고 운영해 온 정민태의 이력서, 자기소개서, 케이스 스터디">
+<meta name="theme-color" content="#0a1016">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>
+/* 다크 테크: 남색 밤하늘 위 청록 신호. 위쪽 고정 메뉴 → 첫 화면(글 + 살아 움직이는 구성도) → 숫자 띠 → 케이스(큰 캡처 + 탭) → 이력·자소서.
+   한 가지 어두운 테마로만 디자인함 (밝은 기기 설정에서도 같은 모습) */
+:root{
+ color-scheme:dark;
+ --bg:#0a1016;--bg2:#0d151d;--card:#111b24;--raise:#16232e;--line:#20303c;--line2:#2b3e4c;
+ --ink:#e8f0f5;--sub:#a3b4c1;--faint:#71879a;
+ --sig:#2ee6c5;--sig2:#7cc8ff;--sig-dim:rgb(46 230 197/.14);--warm:#ff9e64;--warm-dim:rgb(255 158 100/.13);
+ --f-text:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+ --ease:cubic-bezier(.2,.7,.2,1);--r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 var(--f-text);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(900px 500px at 85% -10%,rgb(46 230 197/.10),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgb(124 200 255/.07),transparent 60%),radial-gradient(rgb(255 255 255/.045) 1px,transparent 1px) 0 0/26px 26px}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--sig)}
+:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
+.in{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:2px;background:linear-gradient(90deg,var(--sig),var(--sig2));transform-origin:0 50%;transform:scaleX(0);z-index:40;box-shadow:0 0 12px var(--sig)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:35;background:var(--bg)}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgb(10 16 22/.72);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line)}
+nav.top .in{display:flex;align-items:center;gap:22px;height:62px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav.top b{font:700 14px var(--f-mono);letter-spacing:.08em;margin-right:auto;color:var(--ink)}
+nav.top b i{font-style:normal;color:var(--sig)}
+nav.top a{color:var(--faint);text-decoration:none;font-size:14.5px;font-weight:600;position:relative;padding:6px 0;transition:color .2s}
+nav.top a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--sig);transform:scaleX(0);transition:transform .3s var(--ease);box-shadow:0 0 8px var(--sig)}
+nav.top a:hover,nav.top a.on{color:var(--ink)}nav.top a.on::after,nav.top a:hover::after{transform:scaleX(1)}
+/* 첫 화면 */
+.hero{padding-block:72px 40px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+@media (max-width:980px){.hero .grid{grid-template-columns:1fr}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 12.5px var(--f-mono);letter-spacing:.14em;color:var(--sig);border:1px solid rgb(46 230 197/.35);background:var(--sig-dim);padding:7px 12px;border-radius:999px;margin:0 0 22px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sig);box-shadow:0 0 10px var(--sig);animation:blink 1.8s infinite}
+@keyframes blink{50%{opacity:.3}}
+h1{font:800 clamp(36px,5.4vw,62px)/1.2 var(--f-text);letter-spacing:-.035em;margin:0 0 22px;text-wrap:balance}
+h1 .ln{display:block}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--sig),var(--sig2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18.5px;color:var(--sub);max-width:34em;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;text-decoration:none;padding:12px 20px;border-radius:999px;border:1px solid var(--line2);color:var(--ink);transition:transform .25s var(--ease),box-shadow .25s,border-color .25s,background .25s}
+.btn.pri{background:var(--sig);color:#04211c;border-color:var(--sig);box-shadow:0 0 0 0 rgb(46 230 197/.5)}
+.btn:hover{transform:translateY(-2px);border-color:var(--sig)}
+.btn.pri:hover{box-shadow:0 8px 30px -6px rgb(46 230 197/.6)}
+.who{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:14px;color:var(--faint)}
+.who b{color:var(--sub);font-weight:600}
+/* 구성도 */
+.map{position:relative;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,rgb(22 35 46/.7),rgb(13 21 29/.7));padding:10px;box-shadow:0 30px 80px -30px rgb(0 0 0/.8),inset 0 1px 0 rgb(255 255 255/.04)}
+.map svg{display:block;width:100%;height:auto}
+.map .wire{fill:none;stroke:var(--line2);stroke-width:1.6}
+.map .pulse{fill:none;stroke:var(--sig);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:14 400;filter:drop-shadow(0 0 4px var(--sig));animation:flow 3.2s linear infinite;animation-delay:var(--d,0s)}
+.map .pulse.blue{stroke:var(--sig2);filter:drop-shadow(0 0 4px var(--sig2))}
+@keyframes flow{from{stroke-dashoffset:414}to{stroke-dashoffset:0}}
+.map .node rect{fill:var(--raise);stroke:var(--line2);transition:stroke .25s,fill .25s}
+.map .node.core rect{fill:rgb(46 230 197/.10);stroke:var(--sig)}
+.map .node:hover rect{stroke:var(--sig);fill:rgb(46 230 197/.08)}
+.map .node text{fill:var(--ink);font-weight:700}
+.map .node text.s{fill:var(--faint);font-weight:400}
+.map .core-glow{fill:var(--sig);opacity:.18;filter:blur(18px);animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.32}}
+.map-cap{font-size:13px;color:var(--faint);margin:10px 4px 0}
+.map-cap::before{content:"// ";font-family:var(--f-mono);color:var(--sig)}
+/* 숫자 띠 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r);background:var(--card);margin-top:56px;overflow:hidden}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{padding:22px 22px;border-right:1px solid var(--line);transition:background .25s}
+.stat:last-child{border-right:0}
+@media (max-width:760px){.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.stat:hover{background:var(--raise)}
+.stat b{display:block;font:700 clamp(24px,3vw,32px)/1.1 var(--f-mono);color:var(--ink);letter-spacing:-.02em}
+.stat b i{font-style:normal;color:var(--sig);font-family:var(--f-text);font-size:.7em;margin-left:2px}
+.stat span{display:block;margin-top:8px;font-size:14px;color:var(--faint);line-height:1.5}
+/* 섹션 공통 */
+section.blk{padding-block:96px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:36px}
+.k{font:600 12.5px var(--f-mono);letter-spacing:.16em;color:var(--sig);margin:0 0 12px}
+h2{font:800 clamp(28px,3.8vw,42px)/1.3 var(--f-text);letter-spacing:-.03em;margin:0;text-wrap:balance}
+h3{font:700 19px/1.45 var(--f-text);margin:0 0 8px}
+p{margin:0 0 14px;max-width:66ch}
+.muted{color:var(--sub)}
+/* 케이스 */
+.case{border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,var(--card),var(--bg2));padding:clamp(22px,3.6vw,40px);margin-bottom:28px;position:relative;overflow:hidden;transition:border-color .35s}
+.case:hover{border-color:var(--line2)}
+.case::before{content:"";position:absolute;left:0;top:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--sig),transparent);opacity:.5}
+.ch{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 22px;align-items:end;margin-bottom:26px}
+.num{font:700 clamp(44px,6vw,72px)/.9 var(--f-mono);color:transparent;-webkit-text-stroke:1.2px var(--line2);grid-row:span 2;transition:-webkit-text-stroke-color .35s}
+.case:hover .num{-webkit-text-stroke-color:var(--sig)}
+.ch h2{font-size:clamp(24px,3vw,32px)}
+.ch .one{font-size:16.5px;color:var(--sub);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 24px}
+.chips i{font:600 12px/1 var(--f-mono);font-style:normal;padding:7px 10px;border:1px solid var(--line2);border-radius:999px;color:var(--sub);background:rgb(255 255 255/.02);transition:color .2s,border-color .2s,box-shadow .2s}
+.chips i:hover{color:var(--sig);border-color:var(--sig);box-shadow:0 0 12px -2px rgb(46 230 197/.5)}
+.note{font-size:14.5px;color:var(--sub);border:1px solid rgb(255 158 100/.3);background:var(--warm-dim);padding:11px 15px;border-radius:12px;margin:0 0 20px;max-width:none}
+.note::before{content:"NOTE  ";font:700 11.5px var(--f-mono);color:var(--warm);letter-spacing:.1em}
+/* 캡처 */
+.zoom{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:#000;cursor:zoom-in;font:inherit;color:inherit}
+.zoom img{width:100%;transition:transform .7s var(--ease),filter .4s}
+.zoom:hover img{transform:scale(1.03)}
+.zoom::after{content:"크게 보기 ⤢";position:absolute;right:10px;bottom:10px;font:700 12px var(--f-text);background:rgb(10 16 22/.85);color:var(--sig);border:1px solid rgb(46 230 197/.4);padding:6px 11px;border-radius:999px;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s var(--ease)}
+.zoom:hover::after,.zoom:focus-visible::after{opacity:1;transform:none}
+figure{margin:0;min-width:0}
+figcaption{font-size:14px;color:var(--faint);margin-top:9px;line-height:1.55}
+.gal{display:grid;gap:14px;margin-bottom:26px}
+.gal.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gal.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gal.land{grid-template-columns:minmax(0,3fr) minmax(0,1fr);align-items:start}
+@media (max-width:760px){.gal.two,.gal.three{grid-template-columns:1fr}.gal.land{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
+.gal .hero-shot{grid-column:1/-1}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:780px;margin:0 auto 10px}
+.phones figure{text-align:center}
+.phones .zoom{border-radius:30px;border:7px solid #1c2a35;box-shadow:0 30px 60px -25px rgb(0 0 0/.9),0 0 0 1px var(--line2)}
+.phones .zoom img{border-radius:22px}
+.phones figure:nth-child(2){transform:translateY(-14px)}
+@media (max-width:560px){.phones{gap:8px}.phones .zoom{border-width:4px;border-radius:16px}.phones .zoom img{border-radius:12px}.phones figcaption{font-size:12px}}
+/* 탭 */
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:8px 0 22px;overflow-x:auto;scrollbar-width:none}
+.tabs button{all:unset;cursor:pointer;font-weight:700;font-size:15px;color:var(--faint);padding:12px 16px;position:relative;white-space:nowrap;transition:color .2s}
+.tabs button::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;background:var(--sig);transform:scaleX(0);transition:transform .3s var(--ease);box-shadow:0 0 10px var(--sig)}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink)}.tabs button[aria-selected="true"]::after{transform:scaleX(1)}
+.tabs button:focus-visible{outline:2px solid var(--sig);outline-offset:-2px;border-radius:8px}
+.js .pane[hidden]{display:none}
+.pane{animation:fade .45s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pane h4{font:600 12px var(--f-mono);letter-spacing:.14em;color:var(--sig);margin:0 0 10px}
+.no-js .pane{margin-bottom:22px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px}
+@media (max-width:860px){.cols{grid-template-columns:1fr;gap:16px}}
+.flow{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:10px 6px;align-items:center}
+.flow li{display:flex;align-items:center;gap:6px;font-size:14px}
+.flow li b{font-weight:600;padding:7px 12px;border:1px solid rgb(46 230 197/.35);border-radius:10px;background:var(--sig-dim);color:var(--ink);transition:transform .2s var(--ease),box-shadow .2s}
+.flow li b:hover{transform:translateY(-2px);box-shadow:0 6px 18px -6px rgb(46 230 197/.5)}
+.flow li:not(:last-child)::after{content:"→";color:var(--sig);opacity:.7}
+ul.dec{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:760px){ul.dec{grid-template-columns:1fr}}
+ul.dec li{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgb(255 255 255/.015);font-size:15.5px;color:var(--sub);transition:border-color .25s,transform .25s var(--ease),background .25s}
+ul.dec li:hover{border-color:rgb(46 230 197/.45);transform:translateY(-3px);background:var(--sig-dim)}
+ul.dec li b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.res{grid-template-columns:1fr}}
+.res div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgb(255 255 255/.015);transition:border-color .25s,transform .25s var(--ease)}
+.res div:hover{border-color:var(--sig);transform:translateY(-3px)}
+.res small{display:block;font-size:13.5px;color:var(--faint);text-decoration:line-through;text-decoration-color:rgb(255 158 100/.6)}
+.res b{display:flex;gap:8px;margin-top:8px;font-size:16px;color:var(--ink)}
+.res b::before{content:"→";color:var(--sig)}
+.honest{font-size:14.5px;color:var(--sub);border-left:2px solid var(--warm);padding:4px 0 4px 14px;margin:18px 0 0;max-width:none}
+.mock{border:1px dashed var(--line2);border-radius:14px;padding:16px;font-size:15px;display:grid;gap:10px;margin-top:12px;background:rgb(255 255 255/.015)}
+.mock p{margin:0;padding:10px 13px;border-radius:14px;max-width:88%;background:var(--raise);border:1px solid var(--line2)}
+.mock p.me{justify-self:end;background:var(--sig-dim);border-color:rgb(46 230 197/.35)}
+.mock p.out{justify-self:center;font:600 13.5px var(--f-text);background:transparent;border:1px dashed var(--sig);color:var(--sig);text-align:center}
+.cap{font-size:14px;color:var(--faint);margin:0 0 12px}
+/* 이력 */
+.cvg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
+@media (max-width:900px){.cvg{grid-template-columns:1fr}}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:1px solid var(--line2);display:grid;gap:4px}
+.tl li{position:relative;padding:10px 12px;border-radius:12px;transition:background .2s}
+.tl li:hover{background:var(--card)}
+.tl li::before{content:"";position:absolute;left:-28px;top:20px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--line2)}
+.tl li.now::before{border-color:var(--sig);background:var(--sig);box-shadow:0 0 12px var(--sig)}
+.tl time{display:block;font:600 12.5px var(--f-mono);color:var(--faint)}
+.tl b{color:var(--ink)}.tl li.now b{color:var(--sig)}
+.tl span{font-size:15.5px;color:var(--sub)}
+.stack{display:grid;gap:12px}
+.stack div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);transition:border-color .25s,transform .25s var(--ease)}
+.stack div:hover{border-color:var(--sig);transform:translateX(4px)}
+.stack b{font:600 12px var(--f-mono);letter-spacing:.14em;color:var(--sig)}
+.stack p{margin:6px 0 0;font-size:15px;color:var(--sub)}
+.edu{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.edu span{font-size:14px;border:1px solid var(--line2);padding:5px 12px;border-radius:999px;color:var(--sub)}
+/* 자소서 */
+.essay{max-width:880px}
+.essay section{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;padding:30px 0;border-top:1px solid var(--line)}
+.essay section:first-of-type{border-top:0}
+@media (max-width:640px){.essay section{grid-template-columns:1fr;gap:6px}}
+.essay .n{font:700 30px/1 var(--f-mono);color:var(--sig);opacity:.85}
+.essay h3{font-size:22px;margin-bottom:12px}
+.essay p{color:var(--sub);font-size:17px;line-height:1.9}
+mark{background:linear-gradient(transparent 60%,rgb(46 230 197/.28) 60%);color:var(--ink);font-weight:600;padding:0 1px}
+/* 일하는 방식 */
+ol.way{counter-reset:w;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:860px){ol.way{grid-template-columns:1fr}}
+ol.way li{counter-increment:w;border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card);position:relative;overflow:hidden;transition:border-color .3s,transform .3s var(--ease)}
+ol.way li::before{content:counter(w,decimal-leading-zero);font:700 13px var(--f-mono);color:var(--sig);display:block;margin-bottom:8px}
+ol.way li::after{content:"";position:absolute;inset:auto -40% -60% auto;width:160px;height:160px;border-radius:50%;background:var(--sig);opacity:0;filter:blur(50px);transition:opacity .4s}
+ol.way li:hover{border-color:var(--sig);transform:translateY(-4px)}ol.way li:hover::after{opacity:.18}
+ol.way p{margin:4px 0 0;font-size:15.5px;color:var(--sub)}
+footer{border-top:1px solid var(--line);padding-block:72px;background:linear-gradient(180deg,transparent,rgb(46 230 197/.05))}
+footer h2{margin-bottom:18px}
+footer .mail{font:700 clamp(20px,3vw,30px) var(--f-mono);color:var(--ink);text-decoration:none;background:linear-gradient(var(--sig),var(--sig)) 0 100%/0 2px no-repeat;transition:background-size .4s var(--ease),color .3s}
+footer .mail:hover{background-size:100% 2px;color:var(--sig)}
+footer p{font-size:14px;color:var(--faint);margin:18px 0 0}
+/* 스크롤 등장 */
+.rv{transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.pre{opacity:0;transform:translateY(34px)}
+.hero .ln,.hero .lead,.hero .cta,.hero .who,.hero .eyebrow{animation:up 1s var(--ease) both}
+.hero .ln:nth-child(2){animation-delay:.1s}.hero .ln:nth-child(3){animation-delay:.2s}.hero .lead{animation-delay:.3s}.hero .cta{animation-delay:.4s}.hero .who{animation-delay:.5s}
+.hero .map{animation:up 1.1s var(--ease) .25s backwards}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+/* 크게 보기 */
+dialog#lb{border:0;padding:0;background:transparent;max-width:min(1280px,94vw);max-height:92vh;overflow:visible}
+dialog#lb::backdrop{background:rgb(4 8 12/.9);backdrop-filter:blur(4px)}
+dialog#lb img{max-height:84vh;width:auto;max-width:100%;border-radius:12px;margin:0 auto;box-shadow:0 0 0 1px var(--line2);animation:pop .35s var(--ease)}
+dialog#lb p{color:var(--sub);text-align:center;margin:12px auto 0;font-size:15px}
+dialog#lb button{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:calc(env(safe-area-inset-right,0px) + 16px);width:46px;height:46px;border-radius:50%;border:1px solid var(--sig);background:var(--bg);color:var(--sig);font-size:22px;cursor:pointer}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.map .pulse{display:none}}
+</style></head><body class="no-js">
+<div id="bar" aria-hidden="true"></div>
+<nav class="top" aria-label="바로가기"><div class="in"><b>JUNG<i>.</i>MINTAE / AX</b><a href="#cases">작업물</a><a href="#cv">이력</a><a href="#essay">자기소개서</a><a href="#way">일하는 방식</a><a href="#contact">연락처</a></div></nav>
+
+<header class="hero" id="top"><div class="in">
+ <div class="grid">
+  <div>
+   <p class="eyebrow">AX ENGINEER · PORTFOLIO</p>
+   <h1><span class="ln">현장의 업무 흐름을</span><span class="ln"><em>직접 설계하고 운영하는</em></span><span class="ln">정민태입니다</span></h1>
+   <p class="lead">대출 상담원으로 일하면서 회사가 매일 쓰는 상담 전산, 신청 페이지, 문자 자동화, 업체 전달 봇, 전화 앱을 직접 만들고 운영합니다. 광고 클릭부터 승인까지, 신청 한 건이 지나가는 길을 하나의 시스템으로 이었습니다.</p>
+   <div class="cta"><a class="btn pri" href="#cases">작업물 보기 ↓</a><a class="btn" href="#essay">자기소개서</a></div>
+   <div class="who"><span>희망 직무 <b>AX 엔지니어 · 업무 자동화 개발</b></span><span>현재 <b>빌림이노베이션</b></span></div>
+  </div>
+  <div class="map" role="img" aria-label="전체 시스템 구성도: 광고에서 신청 페이지, 상담 전산 서버로 신청이 들어오고, 서버가 자동화 모듈을 거쳐 문자 폰, 직원 폰 앱, 텔레그램 봇과 연결되며 모니터가 서버를 지켜봅니다. 본인확인 결과는 광고로 되돌아갑니다.">
+   <svg viewBox="0 0 560 430" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard Variable, Pretendard, Malgun Gothic, sans-serif">
+    <defs><radialGradient id="g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2ee6c5" stop-opacity=".5"/><stop offset="1" stop-color="#2ee6c5" stop-opacity="0"/></radialGradient></defs>
+    <g>
+     <path class="wire" d="M100 70H198"/><path class="pulse" d="M100 70H198" style="--d:0s"/>
+     <path class="wire" d="M300 70V150"/><path class="pulse" d="M300 70V150" style="--d:.5s"/>
+     <path class="wire" d="M270 230L110 284"/><path class="pulse" d="M270 230L110 284" style="--d:1.1s"/>
+     <path class="wire" d="M330 230L470 284"/><path class="pulse" d="M330 230L470 284" style="--d:1.4s"/>
+     <path class="wire" d="M300 230V352"/><path class="pulse" d="M300 230V352" style="--d:1.7s"/>
+     <path class="wire" d="M372 190H440"/><path class="pulse blue" d="M440 190H372" style="--d:.8s"/>
+     <path class="wire" d="M228 190C130 190 70 160 70 98"/><path class="pulse blue" d="M228 190C130 190 70 160 70 98" style="--d:2s"/>
+    </g>
+    <circle class="core-glow" cx="300" cy="190" r="70"/>
+    <g font-size="15">
+     <g class="node"><rect x="18" y="44" width="124" height="54" rx="12"/><text x="80" y="68" text-anchor="middle">광고</text><text class="s" x="80" y="87" text-anchor="middle" font-size="11.5">구글 · 메타 · 블로그</text></g>
+     <g class="node"><rect x="200" y="44" width="200" height="54" rx="12"/><text x="300" y="68" text-anchor="middle">신청 페이지</text><text class="s" x="300" y="87" text-anchor="middle" font-size="11.5">가짜 신청 거름 · 광고 출처 저장</text></g>
+     <g class="node core"><rect x="228" y="150" width="144" height="80" rx="14"/><text x="300" y="183" text-anchor="middle" font-size="17">상담 전산</text><text class="s" x="300" y="203" text-anchor="middle" font-size="11.5">PocketBase + JS 훅</text><text class="s" x="300" y="219" text-anchor="middle" font-size="11.5">사무실 서버</text></g>
+     <g class="node"><rect x="442" y="164" width="104" height="54" rx="12"/><text x="494" y="188" text-anchor="middle">모니터</text><text class="s" x="494" y="207" text-anchor="middle" font-size="11.5">차단 · 알림</text></g>
+     <g class="node"><rect x="18" y="284" width="170" height="54" rx="12"/><text x="103" y="308" text-anchor="middle">문자 폰</text><text class="s" x="103" y="327" text-anchor="middle" font-size="11.5">본인확인 발송 · 답장 판정</text></g>
+     <g class="node"><rect x="386" y="284" width="160" height="54" rx="12"/><text x="466" y="308" text-anchor="middle">직원 폰 앱</text><text class="s" x="466" y="327" text-anchor="middle" font-size="11.5">전화 표시 · 문자 연동</text></g>
+     <g class="node"><rect x="200" y="352" width="200" height="54" rx="12"/><text x="300" y="376" text-anchor="middle">텔레그램 봇</text><text class="s" x="300" y="395" text-anchor="middle" font-size="11.5">협력 업체 접수 · 전달</text></g>
+    </g>
+    <text x="40" y="150" font-size="12" font-weight="600" fill="#7cc8ff">본인확인 → 광고 전환</text>
+   </svg>
+   <p class="map-cap">지금 회사에서 돌아가는 구성 — 한 모듈이 멈춰도 다른 기능은 계속 돕니다</p>
+  </div>
+ </div>
+ <div class="stats rv">
+  <div class="stat"><b>8<i>개</i></b><span>직접 만든 시스템과 개인 프로젝트</span></div>
+  <div class="stat"><b>67<i>건</i></b><span>문자 연동 첫날 정리된 고객 문자 (고객 33명)</span></div>
+  <div class="stat"><b>1,700<i>회</i></b><span>막아 낸 주말 로그인 시도, 성공 0</span></div>
+  <div class="stat"><b>1<i>분</i></b><span>신청 뒤 본인확인 문자가 나가기까지</span></div>
+ </div>
+</div></header>
+
+<section class="blk" id="cases"><div class="in">
+ <div class="head rv"><div><p class="k">// CASE STUDIES</p><h2>현장의 불편을 실제로 쓰는 시스템으로</h2></div><p class="muted" style="max-width:30em;margin:0">화면은 모두 실제 프로그램 캡처입니다. 고객 정보를 지키려고 전산은 시험 서버에 예시 고객을 넣고 찍었습니다.</p></div>
+
+ <article class="case rv" id="s1">
+  <div class="ch"><span class="num">01</span><h2>상담 전산</h2><p class="one">흩어진 상담·진행·승인을 한 흐름으로 관리하는 사내 CRM</p></div>
+  <div class="chips"><i>PocketBase</i><i>JavaScript Hooks</i><i>HTML · CSS · JS</i><i>Python</i></div>
+  <div class="gal two">
+   <figure class="hero-shot"><button class="zoom" type="button"><img src="img/cap-crm-main.jpg" width="1288" height="715" alt="전산 첫 화면: 오늘의 현황, 진행 단계별 건수와 금액" loading="lazy"></button><figcaption>첫 화면: 오늘 접수, 가승인율, 진행 단계별 건수와 금액</figcaption></figure>
+   <figure><button class="zoom" type="button"><img src="img/cap-housing-flow.jpg" width="1104" height="550" alt="주택담보대출 DB 단계별 현황" loading="lazy"></button><figcaption>주택담보 DB: 8단계로 나눈 고객 현황</figcaption></figure>
+   <figure><button class="zoom" type="button"><img src="img/cap-credit-flow.jpg" width="1104" height="540" alt="신용대출 DB 단계별 현황" loading="lazy"></button><figcaption>신용대출 DB: 관리자가 직접 고치는 상태 목록</figcaption></figure>
+   <figure><button class="zoom" type="button"><img src="img/cap-board.jpg" width="1288" height="440" alt="카드를 끌어 상태를 바꾸는 진행 관리 보드" loading="lazy"></button><figcaption>진행 관리: 카드를 끌어 상태를 바꾸는 보드</figcaption></figure>
+   <figure><button class="zoom" type="button"><img src="img/cap-housing-list.jpg" width="1104" height="525" alt="고객 목록: 상태별 색, 중요도, 진행 상태" loading="lazy"></button><figcaption>고객 목록: 상태별 색, 중요도, 진행 상태를 한 줄에</figcaption></figure>
+  </div>
+  <div class="tabs" role="tablist"><button role="tab" type="button">문제 · 구조</button><button role="tab" type="button">설계 결정</button><button role="tab" type="button">결과</button></div>
+  <div class="pane" role="tabpanel"><div class="cols"><div><h4>// PROBLEM</h4><p class="muted">고객 확인, 통화 기록, 업체 전달, 승인 장부가 따로 있어 같은 내용을 여러 번 입력했고, 창을 닫으면 쓰던 상담 기록이 사라졌습니다.</p></div><div><h4>// ARCHITECTURE</h4><ul class="flow"><li><b>신청·직접 등록</b></li><li><b>대출 종류별 DB</b></li><li><b>상담 단계</b></li><li><b>진행관리 보드</b></li><li><b>승인·장부</b></li></ul><p class="muted">신용·주택담보·사업자 DB를 나누고, 서버 훅이 저장 규칙과 단계 동기화를 맡습니다. 화면은 빌드 과정 없이 바로 올리는 JavaScript 모듈입니다.</p></div></div></div>
+  <div class="pane" role="tabpanel"><ul class="dec">
+   <li><b>규칙은 서버에 둔다</b>화면에서 고친 값도 서버 훅이 한 번 더 검사해, 권한 없는 수정과 잘못된 값이 저장되지 않게 했습니다.</li>
+   <li><b>두 화면은 정해진 범위에서만 맞춘다</b>주택담보 DB와 진행관리 보드는 정해진 상태만 서로 반영해, 한쪽이 다른 쪽을 덮어쓰지 않게 했습니다.</li>
+   <li><b>양식은 관리자가 고친다</b>상담 양식과 상태 목록을 설정으로 빼서, 바꿀 때마다 개발을 기다리지 않게 했습니다.</li>
+   <li><b>DB 사이 이동은 기록을 남긴다</b>주담대로 들어온 고객을 신용 DB로 옮길 때 이유와 이력을 양쪽에 남기고, 진행 중인 건은 막습니다.</li></ul></div>
+  <div class="pane" role="tabpanel"><div class="res"><div><small>승인 내용을 장부에 다시 입력</small><b>승인 등록 시 장부 자동 기록</b></div><div><small>창을 닫으면 상담 기록 유실</small><b>자동 임시 저장과 이탈 확인</b></div><div><small>양식 변경마다 개발 요청</small><b>관리자가 화면에서 수정</b></div></div></div>
+ </article>
+
+ <article class="case rv" id="s2">
+  <div class="ch"><span class="num">02</span><h2>본인확인 문자 자동화</h2><p class="one">가짜 신청에 전화하는 시간을 줄이는 자동 문자와 답장 판정</p></div>
+  <div class="chips"><i>Cron</i><i>SMS Gateway</i><i>adb</i><i>HMAC Webhook</i></div>
+  <div class="gal"><figure><button class="zoom" type="button"><img src="img/cap-housing-list.jpg" width="1104" height="525" alt="고객 목록에 본인확인과 고객이 답한 통화 시간이 자동으로 붙은 화면" loading="lazy"></button><figcaption>답장이 오면 고객 목록에 '본인확인'과 통화 희망 시간(오늘 오후 3시)이 자동으로 붙습니다</figcaption></figure></div>
+  <div class="tabs" role="tablist"><button role="tab" type="button">문제 · 구조</button><button role="tab" type="button">설계 결정</button><button role="tab" type="button">결과</button></div>
+  <div class="pane" role="tabpanel"><div class="cols"><div><h4>// PROBLEM</h4><p class="muted">다른 사람 번호로 넣은 가짜 신청이 섞여 있었지만, 전화하기 전에는 알 수 없었습니다. 상담원은 모든 신청에 전화하고 받을 때까지 다시 걸었습니다.</p></div><div><h4>// ARCHITECTURE</h4><ul class="flow"><li><b>신청 접수</b></li><li><b>매분 예약 작업</b></li><li><b>사무실 폰 발송</b></li><li><b>답장 웹훅</b></li><li><b>판정·상태 변경</b></li></ul><p class="muted">문자 업체 대신 사무실 안드로이드 폰을 USB로 서버에 연결해 보냅니다. 연결이 끊기면 예약 작업이 다시 연결합니다.</p></div></div></div>
+  <div class="pane" role="tabpanel"><ul class="dec">
+   <li><b>답장은 세 갈래로만 판정</b>시간 답장은 본인확인, "2"는 본인 아님, 질문은 판정하지 않고 직원 알림. 숫자 "2"와 "2시"를 구분합니다.</li>
+   <li><b>답장을 위조하지 못하게</b>폰이 보내는 답장은 서명(HMAC)을 확인하고, 그 주소는 외부 접속을 막았습니다.</li>
+   <li><b>보내는 시간과 양을 제한</b>평일 9~18시에만 보내고 주말 신청은 월요일 아침에 보냅니다. 같은 번호는 하루 1번, 하루 150건까지만.</li>
+   <li><b>문자 두 통을 한 통으로</b>본인확인과 통화 시간을 따로 묻던 것을 12월 1일 한 통으로 합쳤습니다.</li></ul></div>
+  <div class="pane" role="tabpanel"><div class="res"><div><small>모든 신청에 바로 전화</small><b>본인확인된 고객부터 전화</b></div><div><small>받을 때까지 다시 전화</small><b>고객이 답한 시간에 전화</b></div><div><small>답장 보고 상태 직접 변경</small><b>답장에 따라 자동 변경</b></div></div><p class="honest">합치기 전 자료: 첫 문자 무응답 39%, 본인확인 고객의 약 60%가 통화 시간까지 답했습니다. 합친 뒤의 답장률은 확인 중입니다.</p></div>
+ </article>
+
+ <article class="case rv" id="s3">
+  <div class="ch"><span class="num">03</span><h2>전화 표시 · 문자 연동 앱</h2><p class="one">전화 온 고객을 바로 알고, 전산에서 누르면 폰이 걸고 보내는 안드로이드 앱</p></div>
+  <div class="chips"><i>Java (Android)</i><i>CallScreeningService</i><i>ContentObserver</i><i>Realtime</i></div>
+  <div class="phones">
+   <figure><button class="zoom" type="button"><img src="img/app-call.jpg" width="540" height="1102" alt="전화가 오면 뜨는 고객 창: 이름 첫 글자, 고객 이름, 대출 종류와 본인확인, 통화 희망 시간" loading="lazy"></button><figcaption>전화가 오면 뜨는 고객 창</figcaption></figure>
+   <figure><button class="zoom" type="button"><img src="img/app-main.jpg" width="540" height="1102" alt="앱 첫 화면: 전산 연결 상태와 준비 단계" loading="lazy"></button><figcaption>연결 상태와 준비 단계</figcaption></figure>
+   <figure><button class="zoom" type="button"><img src="img/app-settings.jpg" width="540" height="1058" alt="앱 설정: 고객 문자 올리기와 고객 창 모양" loading="lazy"></button><figcaption>문자 올리기·창 모양 설정</figcaption></figure>
+  </div>
+  <p class="cap" style="text-align:center">사무실 폰에서 직접 캡처한 앱 1.5 화면 · 고객 창은 미리 보기 기능으로 띄움</p>
+  <div class="gal" style="margin-top:22px"><figure><button class="zoom" type="button"><img src="img/cap-sms.jpg" width="1104" height="600" alt="전산 안에서 고객과 주고받은 문자를 대화로 보는 화면" loading="lazy"></button><figcaption>전산 안의 문자 대화창: 자동 문자, 고객 답장, 직원이 폰·전산에서 보낸 문자가 한 대화로 모입니다</figcaption></figure></div>
+  <div class="tabs" role="tablist"><button role="tab" type="button">문제 · 구조</button><button role="tab" type="button">설계 결정</button><button role="tab" type="button">결과</button></div>
+  <div class="pane" role="tabpanel"><div class="cols"><div><h4>// PROBLEM</h4><p class="muted">고객 전화가 오면 누구인지 몰라 전산에서 번호를 찾았고, 고객 문자는 폰으로만 볼 수 있었습니다. 전화를 걸 때는 전산의 번호를 보고 폰에 다시 눌렀습니다.</p></div><div><h4>// ARCHITECTURE</h4><ul class="flow"><li><b>전화 수신</b></li><li><b>앱이 번호 조회</b></li><li><b>고객 정보 표시</b></li></ul><ul class="flow"><li><b>전산 [전화·문자]</b></li><li><b>실시간 신호</b></li><li><b>내 폰이 발신</b></li></ul><ul class="flow"><li><b>폰 문자함 변화</b></li><li><b>고객 번호만 업로드</b></li><li><b>전산 대화창</b></li></ul></div></div></div>
+  <div class="pane" role="tabpanel"><ul class="dec">
+   <li><b>고객이 아닌 번호는 저장하지 않는다</b>앱은 먼저 번호만 물어보고, 등록된 고객일 때만 문자 내용을 보냅니다.</li>
+   <li><b>같은 문자는 한 번만</b>기기와 문자 번호로 만든 해시로 중복을 막고, 전산에서 보낸 문자와 폰에 남은 기록을 15분 안에서 합칩니다.</li>
+   <li><b>알림은 담당자에게만</b>전화·문자 알림은 고객 담당자와 관리자에게만 갑니다. 담당이 없는 전화는 사무실 몫으로 표시합니다.</li>
+   <li><b>계정당 폰 한 대</b>기기 키로 인증하고 분당·하루 요청 수를 제한했습니다.</li></ul></div>
+  <div class="pane" role="tabpanel"><div class="res"><div><small>전화 오면 번호 검색</small><b>전화 화면에 고객 이름 표시</b></div><div><small>번호 보고 폰에 다시 입력</small><b>전산에서 누르면 폰이 발신</b></div><div><small>문자는 폰에서만 확인</small><b>고객별 대화로 전산에서 확인·답장</b></div></div><p class="honest">12월 7일 문자 연동을 켠 첫날, 최근 3일 동안 오간 고객 문자 67건(고객 33명)이 대화로 정리됐습니다.</p></div>
+ </article>
+
+ <article class="case rv" id="s4">
+  <div class="ch"><span class="num">04</span><h2>협력 업체 전달 봇</h2><p class="one">채팅방 신청서를 읽어 전산에 등록하고, 결과를 업체 방으로 보내는 봇</p></div>
+  <div class="chips"><i>Python · asyncio</i><i>Telethon</i><i>Regex</i><i>Watchdog</i></div>
+  <div class="tabs" role="tablist"><button role="tab" type="button">문제 · 구조</button><button role="tab" type="button">설계 결정</button><button role="tab" type="button">결과</button></div>
+  <div class="pane" role="tabpanel"><div class="cols"><div><h4>// PROBLEM</h4><p class="muted">협력 업체마다 신청서 모양이 달라 직원이 텔레그램 채팅을 읽고 전산에 옮겼습니다. 결과는 업체 방마다 다시 써서 보냈습니다.</p><ul class="flow"><li><b>업체 채팅방</b></li><li><b>봇이 읽고 나눔</b></li><li><b>전산 등록</b></li><li><b>보낼 함</b></li><li><b>업체 방 전송</b></li></ul></div><div><h4>// EXAMPLE</h4><p class="cap">업체 채팅방은 거래처 정보라 캡처 대신 처리 방식을 예시로 보여 드립니다.</p><div class="mock" aria-label="봇 처리 예시"><p class="me">담보조회<br>차주: 홍길동 (예시)<br>주소: 서울 예시구</p><p class="out">고객 1명 등록 · '담보조회'는 제목으로 구분</p></div></div></div></div>
+  <div class="pane" role="tabpanel"><ul class="dec">
+   <li><b>보낼 메시지는 큐로</b>전산은 보낼 함에 쓰기만 하고 봇이 가져가 보냅니다. 봇이 잠시 꺼져도 메시지는 남습니다.</li>
+   <li><b>선점한 뒤 전송</b>여러 프로세스가 같은 메시지를 보내지 않도록, 보내기 전에 먼저 '처리 중'으로 표시합니다.</li>
+   <li><b>생존 신호가 아니라 처리 결과로 감시</b>보낼 메시지가 3분 넘게 밀리면 봇을 다시 켭니다(10분 쿨다운).</li>
+   <li><b>판단이 필요한 글은 후보로</b>"진행 부탁드립니다" 같은 글은 진행 요청 후보로만 표시합니다.</li></ul></div>
+  <div class="pane" role="tabpanel"><div class="res"><div><small>신청서 복사해 전산 입력</small><b>봇이 읽어 자동 등록</b></div><div><small>업체 방마다 결과 재작성</small><b>전산에서 눌러 바로 전송</b></div><div><small>멈춘 뒤 직원이 발견</small><b>밀림 감지 후 자동 재시작</b></div></div></div>
+ </article>
+
+ <article class="case rv" id="s5">
+  <div class="ch"><span class="num">05</span><h2>광고 데이터 연결</h2><p class="one">신청 페이지부터 광고 전환까지, 진짜 고객 기준으로 이은 데이터 흐름</p></div>
+  <div class="chips"><i>Google Ads API</i><i>Meta Marketing API</i><i>Offline Conversion</i><i>Python</i></div>
+  <div class="gal land">
+   <figure><button class="zoom" type="button"><img src="img/cap-landing-pc.jpg" width="1440" height="760" alt="광고 신청 페이지 PC 화면 (주택담보 광고로 들어온 경우)" loading="lazy"></button><figcaption>신청 페이지 (PC): 주택담보 광고로 들어오면 주택담보 문구가 뜹니다</figcaption></figure>
+   <figure><button class="zoom" type="button"><img src="img/cap-landing-m.jpg" width="500" height="1450" alt="광고 신청 페이지 휴대폰 화면과 신청서" loading="lazy"></button><figcaption>휴대폰: '주택담보'가 미리 선택된 신청서</figcaption></figure>
+  </div>
+  <div class="gal"><figure><button class="zoom" type="button"><img src="img/cap-ads-perf.jpg" width="1104" height="645" alt="전산의 광고 성과 화면: 광고비에서 신청, 유효 신청, 상담, 승인까지" loading="lazy"></button><figcaption>전산의 광고 성과 화면: 광고비 → 신청 → 유효 신청 → 상담 → 승인 (시험 서버의 예시 신청으로 찍어 숫자는 실제 성과가 아닙니다)</figcaption></figure></div>
+  <div class="tabs" role="tablist"><button role="tab" type="button">문제 · 구조</button><button role="tab" type="button">설계 결정</button><button role="tab" type="button">결과</button></div>
+  <div class="pane" role="tabpanel"><div class="cols"><div><h4>// PROBLEM</h4><p class="muted">구글의 '신청' 전환은 가짜 신청까지 성과로 셌습니다. 11월 중순 주말 이틀 동안 들어온 신청 17건이 모두 가짜였는데도, 광고 시스템은 이를 성과로 보고 입찰했습니다.</p></div><div><h4>// ARCHITECTURE</h4><ul class="flow"><li><b>광고 클릭 ID 저장</b></li><li><b>문자 본인확인</b></li><li><b>CSV 주소</b></li><li><b>구글이 매일 가져감</b></li></ul><ul class="flow"><li><b>구글·메타 API (읽기 전용)</b></li><li><b>전산 신청과 결합</b></li><li><b>본인확인당 비용</b></li></ul></div></div></div>
+  <div class="pane" role="tabpanel"><ul class="dec">
+   <li><b>쓰기 권한을 주지 않는다</b>전산의 구글 계정은 읽기 전용으로 두고, 전환은 구글이 정해진 주소에서 가져가게 했습니다.</li>
+   <li><b>보내는 정보는 최소로</b>CSV에는 클릭 ID, 전환 이름, 확인 시각만 넣고 개인정보는 넣지 않았습니다. 주소는 인증으로 막았습니다.</li>
+   <li><b>같은 요일끼리 비교한다</b>주말에 광고를 끄는 회사라 변경 전후를 같은 평일끼리만 비교합니다.</li></ul></div>
+  <div class="pane" role="tabpanel"><div class="res"><div><small>신청 수로 광고 판단</small><b>본인확인된 고객 수로 판단</b></div><div><small>가짜 신청도 구글 성과</small><b>본인확인만 구글 전환으로</b></div><div><small>검색 광고 본인확인당 ₩101,420</small><b>입찰·제외 키워드 조정 후 ₩35,527</b></div></div><p class="honest">검색 광고 수치는 변경 전후 평일 3일씩 비교한 값이라 표본이 작습니다. 12월 중순에 다시 확인합니다.</p></div>
+ </article>
+
+ <article class="case rv" id="s6">
+  <div class="ch"><span class="num">06</span><h2>보안과 서버 모니터</h2><p class="one">공격을 나중에 아는 일을 막는 차단·알림·상태 점검</p></div>
+  <div class="chips"><i>Python</i><i>PocketBase Hooks</i><i>Canvas</i><i>Telegram</i></div>
+  <div class="gal"><figure><button class="zoom" type="button"><img src="img/monitor.jpg" width="1400" height="860" alt="서버 모니터 화면 (예시 데이터)" loading="lazy"></button><figcaption>서버 모니터 (예시 데이터)</figcaption></figure></div>
+  <div class="tabs" role="tablist"><button role="tab" type="button">문제</button><button role="tab" type="button">설계 결정</button></div>
+  <div class="pane" role="tabpanel"><h4>// PROBLEM</h4><p class="muted">주말 사이 한 곳에서 가짜 신청과 약 1,700번의 로그인 시도가 들어왔지만, 월요일에야 알았습니다.</p></div>
+  <div class="pane" role="tabpanel"><ul class="dec">
+   <li><b>기록부터 본다</b>서버 기록으로 성공한 로그인이 없음을 먼저 확인한 뒤 대응했습니다.</li>
+   <li><b>국내 접속만 허용</b>해외 접속을 막고, 막은 기록과 텔레그램 알림을 남겨 직원 접속이 막혀도 바로 알 수 있게 했습니다.</li>
+   <li><b>한 화면에서 30초마다</b>전산, 신청 페이지, 문자 폰의 상태를 한 화면에서 점검합니다.</li></ul></div>
+ </article>
+
+ <article class="case rv" id="s7">
+  <div class="ch"><span class="num">07</span><h2>론핏 · 등록 대부업체 비교 플랫폼</h2><p class="one">등록 업체인지 누구나 쉽게 확인하게 하려는 개인 프로젝트</p></div>
+  <div class="chips"><i>Next.js 16</i><i>React 19</i><i>TypeScript</i><i>PocketBase</i></div>
+  <div class="gal three">
+   <figure class="hero-shot"><button class="zoom" type="button"><img src="img/lf-home.jpg" width="1400" height="860" alt="론핏 이용자 첫 화면" loading="lazy"></button><figcaption>이용자 첫 화면</figcaption></figure>
+   <figure><button class="zoom" type="button"><img src="img/lf-check.jpg" width="1400" height="860" alt="등록 업체 조회 화면" loading="lazy"></button><figcaption>등록 업체 조회</figcaption></figure>
+   <figure><button class="zoom" type="button"><img src="img/lf-calc.jpg" width="1400" height="860" alt="이자 계산기" loading="lazy"></button><figcaption>이자 계산기</figcaption></figure>
+   <figure><button class="zoom" type="button"><img src="img/lf-admin.jpg" width="1400" height="860" alt="운영자 대시보드" loading="lazy"></button><figcaption>운영자 대시보드</figcaption></figure>
+  </div>
+  <div class="tabs" role="tablist"><button role="tab" type="button">설계</button><button role="tab" type="button">설계 결정</button></div>
+  <div class="pane" role="tabpanel"><p class="muted">이용자, 업체, 운영자가 할 일을 나누고, 공개된 등록 업체 자료 8,756건으로 조회 화면을 만들었습니다. 시제품으로 흐름을 확인한 뒤 Next.js와 PocketBase 구조로 옮겼습니다.</p><p class="honest">회사 결재까지 받았으나 내부 사정으로 출시 전에 멈췄습니다. 화면의 업체와 숫자는 예시입니다.</p></div>
+  <div class="pane" role="tabpanel"><ul class="dec"><li><b>법정 금리와 금지어는 서버에서도 검사</b>화면 검사만 믿지 않고 저장할 때 다시 확인합니다.</li><li><b>업체 정보는 운영자 승인 뒤 노출</b>확인되지 않은 정보가 바로 보이지 않게 했습니다.</li></ul></div>
+ </article>
+
+ <article class="case rv" id="s8">
+  <div class="ch"><span class="num">08</span><h2>알바노트 · 개인 프로젝트</h2><p class="one">매장 관리자로 일하며 겪은 불편에서 출발한 근무표·출퇴근·대타·급여 앱 (안드로이드 앱 + 웹)</p></div>
+  <div class="chips"><i>PocketBase</i><i>JavaScript</i><i>Android (Java)</i><i>PWA</i><i>Payroll Engine</i></div>
+  <div class="phones">
+   <figure><button class="zoom" type="button"><img src="img/an-home.jpg" width="540" height="1052" alt="알바 홈: 오늘 근무, 출퇴근 버튼, 이번 달 예상 급여" loading="lazy"></button><figcaption>알바 홈: 출퇴근과 예상 급여</figcaption></figure>
+   <figure><button class="zoom" type="button"><img src="img/an-cal.jpg" width="540" height="1052" alt="달력 근무표: 날짜마다 근무자 색 막대" loading="lazy"></button><figcaption>달력 근무표</figcaption></figure>
+   <figure><button class="zoom" type="button"><img src="img/an-confirm.jpg" width="540" height="1052" alt="사장님 출퇴근 확인: 예정 시간과 찍은 시간, 조기 퇴근 경고" loading="lazy"></button><figcaption>사장님 출퇴근 확인</figcaption></figure>
+  </div>
+  <p class="cap" style="text-align:center">안드로이드 폰에 설치한 앱 화면 · 예시 매장과 예시 직원 데이터</p>
+  <div class="gal two" style="margin-top:22px">
+   <figure><button class="zoom" type="button"><img src="img/an-pc-cal.jpg" width="1440" height="1000" alt="PC 화면: 한 달 달력 근무표와 고른 날의 근무" loading="lazy"></button><figcaption>PC 화면: 한 달 달력과 그날 근무, '지난주 근무 복사'</figcaption></figure>
+   <figure><button class="zoom" type="button"><img src="img/an-pc-pay.jpg" width="1440" height="1000" alt="PC 화면: 직원별 월 급여와 주휴수당 근거" loading="lazy"></button><figcaption>PC 화면: 직원별 급여와 주별 주휴수당 근거</figcaption></figure>
+  </div>
+  <div class="tabs" role="tablist"><button role="tab" type="button">문제 · 구조</button><button role="tab" type="button">설계 결정</button><button role="tab" type="button">결과</button></div>
+  <div class="pane" role="tabpanel"><div class="cols"><div><h4>// PROBLEM</h4><p class="muted">곱창집·고기집 매장 관리자로 일할 때 근무표는 단톡방 사진, 대타는 단톡방 메시지, 급여는 엑셀로 주휴수당을 손으로 계산했습니다. 출퇴근 시간도 서로 기억에 의존해 확인하기 어려웠습니다.</p></div><div><h4>// ARCHITECTURE</h4><ul class="flow"><li><b>사장님 근무표</b></li><li><b>알바 앱 알림</b></li><li><b>출퇴근 (서버 시각)</b></li><li><b>사장님 확인</b></li><li><b>급여 계산</b></li></ul><ul class="flow"><li><b>대타 요청</b></li><li><b>동료 수락</b></li><li><b>사장님 승인</b></li><li><b>근무표 자동 변경</b></li></ul><p class="muted">화면은 하나의 코드로 웹과 앱에서 같이 쓰고, 근무 전 알림과 진동은 안드로이드 앱이 직접 처리합니다.</p></div></div></div>
+  <div class="pane" role="tabpanel"><ul class="dec">
+   <li><b>급여 규칙은 코드와 시험으로</b>주휴수당(주 15시간), 5인 미만·이상의 야간·연장 가산, 자정을 넘는 근무, 달 경계 주를 시험 17개로 검증하고, 화면에 계산 근거를 그대로 보여 줍니다.</li>
+   <li><b>찍은 시간과 확인된 시간을 나눈다</b>출퇴근은 서버 시계로만 찍히고 아무도 고칠 수 없습니다. 사장님이 확인한 시간만 급여에 들어가고, 원래 기록은 남습니다.</li>
+   <li><b>권한은 서버 규칙으로</b>시급은 본인과 사장님만 보고, 근무표는 사장님만 고치며, 외부인은 아무것도 못 봅니다. 서버 시험 37개로 확인했습니다.</li>
+   <li><b>한 번 만들고 앱과 웹에서 같이</b>화면 코드는 하나로 두고, 폰 기능(근무 전날·1시간 전 알림, 출근 진동, 뒤로가기)만 앱 코드로 연결했습니다.</li></ul></div>
+  <div class="pane" role="tabpanel"><div class="res"><div><small>단톡방 사진 근무표</small><b>달력 근무표 + 근무 전 알림</b></div><div><small>엑셀로 주휴수당 손계산</small><b>근거까지 보이는 자동 급여 계산</b></div><div><small>기억에 의존한 출퇴근</small><b>서버 시각 기록 + 사장님 확인</b></div></div><p class="honest">2026년 12월에 시작한 개인 프로젝트이며 출시 전입니다. 화면은 예시 매장 데이터이고, 실제 매장 시범 운영을 준비하고 있습니다.</p></div>
+ </article>
+</div></section>
+
+<section class="blk" id="cv" style="border-top:1px solid var(--line)"><div class="in">
+ <div class="head rv"><div><p class="k">// RESUME</p><h2>이력</h2></div></div>
+ <div class="cvg">
+  <ul class="tl rv">
+   <li class="now"><time>2026.02 ~ 재직 중</time><b>빌림이노베이션</b> <span>· 대출 상담, 마케팅, CS · 사내 전산과 자동화 개발·운영</span></li>
+   <li><time>2025.08 ~ 2026.02</time><b>한진택배</b> <span>· 택배 배송원</span></li>
+   <li><time>2024.06 ~ 2025.06</time><b>이모네곱창</b> <span>· 매장 관리자</span></li>
+   <li><time>2023.09 ~ 2023.11</time><b>고기미</b> <span>· 매장 관리자</span></li>
+   <li><time>2021.11 ~ 2023.05</time><b>군 복무</b></li>
+   <li><time>2021.05 ~ 2021.09</time><b>주식회사 루나에프앤씨</b> <span>· UI·UX 기획</span></li>
+   <li><time>2020.08 ~ 2021.05</time><b>주식회사 데스티노</b> <span>· 웹디자이너</span></li>
+   <li><time>2020.08 ~ 2020.10</time><b>중랑구청 일자리창출과</b> <span>· 사무 보조</span></li>
+  </ul>
+  <div class="stack rv" style="--d:.1s">
+   <div><b>LANGUAGE</b><p>JavaScript · Python · Java(안드로이드) · TypeScript · HTML/CSS</p></div>
+   <div><b>BACKEND</b><p>PocketBase · 서버 훅 · REST API · 웹훅 서명 확인 · 예약 작업</p></div>
+   <div><b>INTEGRATION</b><p>Google Ads API · Meta Marketing API · Telegram · SMS Gateway · 공공데이터 API</p></div>
+   <div><b>OPS · AI</b><p>Windows 서버 운영 · Cloudflare · adb · Claude Code 등 AI 코딩 도구</p></div>
+   <div class="edu"><span>서울아이티고등학교 졸업 (2020)</span><span>컴퓨터활용능력</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="blk" id="essay" style="border-top:1px solid var(--line)"><div class="in">
+ <div class="head rv"><div><p class="k">// COVER LETTER</p><h2>자기소개서</h2></div></div>
+ <div class="essay">
+  <section class="rv"><span class="n">01</span><div><h3>현장에서 요구사항을 찾습니다</h3>
+   <p>저는 개발 부서가 아니라 상담 현장에서 시스템을 만들기 시작했습니다. 상담원은 고객 확인, 통화 기록, 업체 전달, 승인 장부를 각각 따로 처리해야 했고, 같은 내용을 두 번 쓰거나 창을 잘못 닫아 상담 기록을 잃는 일이 반복됐습니다.</p>
+   <p><mark>어디서 일이 막히는지 매일 직접 겪었기 때문에, 요구사항을 문서가 아니라 현장에서 바로 정의할 수 있었습니다.</mark></p>
+   <p>지금은 상담 전산, 신청 페이지, 본인확인 문자, 업체 전달 봇, 직원 전화 앱을 직접 코딩하고 Claude Code 같은 AI 도구도 함께 써서 만들고 운영합니다. 동료가 "문자는 폰으로만 봐야 해서 불편하다"고 말하면, 그 흐름을 전산 안으로 가져오는 식으로 며칠 안에 실제 기능으로 바꿔 왔습니다.</p></div></section>
+  <section class="rv"><span class="n">02</span><div><h3>기계와 사람의 경계를 설계합니다</h3>
+   <p>자동화에서 가장 먼저 정하는 것은 <mark>어디까지 기계에 맡기고, 어디서 사람이 판단할지</mark>입니다.</p>
+   <p>본인확인 문자를 만들 때 고객 답장이 "2"면 본인 아님, "2시"면 통화 시간으로 나눴고, "누구세요?"처럼 애매한 답은 판정하지 않고 직원에게 알리도록 했습니다. 텔레그램 채팅에서 진행 요청으로 보이는 글도 바로 처리하지 않고 '후보'로만 표시해 직원이 확인하게 했습니다.</p>
+   <p>데이터도 같은 기준으로 다룹니다. 직원 폰의 문자를 전산에 올릴 때는 고객으로 등록된 번호의 문자만 저장하고, 개인 문자는 서버로 보내지 않게 설계했습니다.</p></div></section>
+  <section class="rv"><span class="n">03</span><div><h3>운영 중인 시스템을 안전하게 바꿉니다</h3>
+   <p>실제 고객 데이터가 쌓인 시스템이라, 바꾸는 방법부터 정했습니다. 기능마다 시험 서버를 새로 띄워 자동 테스트를 돌리고, 배포 도구는 기본으로 '확인만' 합니다. 실제로 올릴 때는 백업을 먼저 만들고 바뀐 파일만 교체하며, 문제가 생기면 바로 되돌릴 수 있습니다.</p>
+   <p>장애도 겉으로 보이는 상태보다 <mark>실제 처리 결과</mark>를 기준으로 봅니다. 업체 전달 봇이 켜져 있는데 메시지만 멈춘 일이 있었고, 생존 신호는 정상이라 기존 감시로는 잡히지 않았습니다. 보낼 메시지가 3분 넘게 밀리면 봇을 다시 켜도록 감시 기준을 바꿨습니다.</p></div></section>
+  <section class="rv"><span class="n">04</span><div><h3>효과는 숫자로 확인합니다</h3>
+   <p>광고 신청에는 가짜가 섞여 있어 신청 수만으로는 효과를 알 수 없었습니다. 그래서 문자로 본인확인된 신청을 공통 기준으로 정하고, 구글·메타 광고비를 API로 가져와 같은 기준으로 비교하게 만들었습니다. 본인확인 결과는 매일 구글 광고에 전환으로 되돌려 보내, 광고 시스템도 진짜 고객 기준으로 배우게 했습니다.</p>
+   <p>모르는 것은 모른다고 적습니다. 업무 시간이 얼마나 줄었는지 아직 재지 못한 항목이 있고, 표본이 작은 결과는 그렇다고 함께 적습니다.</p></div></section>
+  <section class="rv"><span class="n">05</span><div><h3>입사 후 하고 싶은 일</h3>
+   <p>지금까지는 작은 회사에서 필요한 것을 혼자 찾아가며 만들었습니다. 이제는 더 큰 조직의 여러 부서 업무를 이해하고, 반복 업무와 데이터가 끊기는 지점을 찾아 <mark>사람들이 실제로 매일 쓰는 도구로 바꾸는 AX 엔지니어</mark>가 되고 싶습니다.</p>
+   <p>현장의 말을 듣고, 작게 만들어 검증하고, 안전하게 배포하고, 숫자로 확인하는 방식으로 일하겠습니다.</p></div></section>
+ </div>
+</div></section>
+
+<section class="blk" id="way" style="border-top:1px solid var(--line)"><div class="in">
+ <div class="head rv"><div><p class="k">// HOW I WORK</p><h2>일하는 방식</h2></div></div>
+ <ol class="way">
+  <li class="rv"><h3>현장에서 찾기</h3><p>두 번 하는 일과 막히는 곳을 직접 적습니다.</p></li>
+  <li class="rv" style="--d:.08s"><h3>경계 정하기</h3><p>기계가 할 일과 사람이 판단할 일을 먼저 나눕니다.</p></li>
+  <li class="rv" style="--d:.16s"><h3>작게 만들기</h3><p>직접 코딩하고 AI 도구도 활용해 작은 기능부터 만듭니다.</p></li>
+  <li class="rv"><h3>시험 서버에서 검증</h3><p>기능마다 새 시험 서버를 띄워 자동 테스트를 돌립니다.</p></li>
+  <li class="rv" style="--d:.08s"><h3>되돌릴 수 있게 배포</h3><p>백업을 먼저 만들고 바뀐 파일만 올립니다.</p></li>
+  <li class="rv" style="--d:.16s"><h3>숫자로 확인</h3><p>효과를 재고, 모르는 것은 모른다고 적습니다.</p></li>
+ </ol>
+</div></section>
+
+<footer id="contact"><div class="in rv">
+ <p class="k">// CONTACT</p><h2>다음 문제를 함께 풀고 싶습니다</h2>
+ <a class="mail" href="mailto:mintae9796@icloud.com">mintae9796@icloud.com</a>
+ <p>회사 화면의 개인정보는 가렸고, 전산 화면은 예시 데이터로 찍었습니다. 직접 코딩했으며 AI 도구도 함께 활용했습니다.<br>방문 통계를 위해 Google 애널리틱스(쿠키)를 사용합니다. 이름과 연락처는 수집하지 않습니다.</p>
+</div></footer>
+<dialog id="lb" aria-label="이미지 크게 보기"><button type="button" aria-label="닫기">×</button><img alt=""><p></p></dialog>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+if(location.hostname==='mintae9796-star.github.io'){gtag('js',new Date());gtag('config','G-ZH2STX6QL9',{allow_google_signals:false,allow_ad_personalization_signals:false,page_title:'AX 포트폴리오'});const x=document.createElement('script');x.async=true;x.src='https://www.googletagmanager.com/gtag/js?id=G-ZH2STX6QL9';document.head.append(x)}
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.documentElement.classList.add('js');document.body.classList.remove('no-js');
+/* 탭: 케이스마다 '문제·구조 / 설계 결정 / 결과' */
+$$('.case').forEach((c,ci)=>{const bs=$$('.tabs button',c),ps=$$('.pane',c);bs.forEach((b,i)=>{const id='p'+ci+'-'+i;b.id='t'+ci+'-'+i;b.setAttribute('aria-controls',id);ps[i].id=id;ps[i].setAttribute('aria-labelledby',b.id);
+ b.onclick=()=>{bs.forEach((x,j)=>{x.setAttribute('aria-selected',j===i);x.tabIndex=j===i?0:-1;ps[j].hidden=j!==i})};
+ b.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;const n=bs[(i+k+bs.length)%bs.length];n.click();n.focus()}});
+ bs[0]&&bs[0].click()});
+/* 스크롤 등장 */
+const io='IntersectionObserver' in window&&!still?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'}):null;
+$$('.rv').forEach(el=>{if(io&&el.getBoundingClientRect().top>innerHeight*.92){el.classList.add('pre');io.observe(el)}});
+/* 진행 막대 + 메뉴 */
+const links=$$('nav.top a'),secs=links.map(a=>$(a.getAttribute('href')));
+function tick(){const h=document.documentElement;$('#bar').style.transform='scaleX('+(scrollY/Math.max(1,h.scrollHeight-innerHeight))+')';let k=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k))}
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+/* 구성도: 마우스를 따라 살짝 기울기 */
+const map=$('.map');if(map&&!still&&matchMedia('(hover:hover)').matches){map.style.transition='transform .4s cubic-bezier(.2,.7,.2,1)';map.addEventListener('pointermove',e=>{const r=map.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;map.style.transform=`perspective(900px) rotateY(${x*5}deg) rotateX(${-y*5}deg)`});map.addEventListener('pointerleave',()=>map.style.transform='')}
+/* 크게 보기 */
+const lb=$('#lb');
+$$('.zoom').forEach(b=>b.addEventListener('click',()=>{const i=$('img',b),cap=b.closest('figure')?.querySelector('figcaption');$('img',lb).src=i.currentSrc||i.src;$('img',lb).alt=i.alt;$('p',lb).textContent=cap?cap.textContent:i.alt;lb.showModal()}));
+$('button',lb).onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+</script>
+</body></html>
