@@ -91,3 +91,49 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border:0;padding
 @keyframes p1{0%,2%{opacity:0;transform:translateY(14px)}9%,95%{opacity:1;transform:none}100%{opacity:0}}@keyframes p2{0%,22%{opacity:0;transform:translateY(14px)}29%,95%{opacity:1;transform:none}100%{opacity:0}}@keyframes p3{0%,44%{opacity:0;transform:scale(.8)}51%,95%{opacity:1;transform:none}100%{opacity:0}}
 @media(max-width:860px){section.s{padding-block:76px}.wall{width:120%;right:-30%;opacity:.5}.hero::before{background:#0b1020a6}.lt,.grid,.skills{grid-template-columns:1fr}.skills{grid-template-columns:1fr 1fr}.lt{gap:0}.lt h2.t{position:static}.info{grid-template-columns:1fr}.jobs li{grid-template-columns:1fr;gap:0}.dbody dl>div{grid-template-columns:1fr;gap:0}.top .page{gap:4px 16px;flex-wrap:wrap;padding-block:8px}.top b{width:100%;margin:0}.top a{font-size:15px}.bars>div{grid-template-columns:1fr 3.2em 4em}.bars span{grid-column:1/-1}.bot span{padding:14px 10px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.js .fx :is(.ln,.w,.k){opacity:1!important;filter:none!important;transform:none!important;clip-path:none!important}.js .proj .stage,.js .goal{clip-path:none!important}.js .wait *{opacity:1!important;translate:none!important}html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rise.wait{opacity:1;translate:none}}
+
+/* 전체 페이지 캡처: 보기 창 안에서 스크롤 */
+.view .vbox{max-height:76vh;overflow:auto;background:#eef1f6;overscroll-behavior:contain}
+.view .vbox img{max-height:none;object-fit:initial}
+.view.full .vbox img{width:100%;height:auto}
+.view{position:relative}.fullhint{display:none;position:absolute;top:12px;right:16px;padding:6px 12px;border-radius:999px;background:#0e1526d9;color:#fff;font-size:13px;pointer-events:none}.view.full .fullhint{display:block}
+.pdfbtn{border:0;background:transparent;color:inherit;font-size:15px;font-weight:700;padding:7px 14px;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor;cursor:pointer;transition:background .3s,color .3s}
+.pdfbtn:hover{background:var(--pt);color:#fff;box-shadow:none}
+.pdfbtn.big{display:inline-block;margin-top:30px;font-size:17px;padding:13px 24px;color:#fff}
+#printx{display:none}
+@media(max-width:620px){.top .pdfbtn{font-size:13px;padding:5px 10px}}
+@media print{
+ @page{size:A4;margin:12mm}
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #bar,.top,.wall,dialog,.pdfbtn,.btns,.go,.end p:last-of-type{display:none!important}
+ .hero{min-height:0;padding:40px 0 34px}
+ .hero::before{background:var(--night)}
+ #rot::after,#rot::before,.cur::after,.cur::before{display:none!important}.c.off{visibility:visible!important}.typing .ln:last-child::after{display:none}
+ .js .fx :is(.ln,.w,.k),.js .wait,.js .wait *,.js .rise{opacity:1!important;filter:none!important;transform:none!important;clip-path:none!important;translate:none!important}
+ .js .proj .stage,.js .goal{clip-path:none!important}
+ .hero .typing em,.js .end .fx:not(.in) em{background-size:100% 5px}
+ .s{padding-block:36px!important}
+ body{zoom:.82}
+ .proj,.str li,.jobs li,.route li,.goal,.way li,.pdet .ba>div,.pdet .how li,.pgal figure,.info,.skills>div{break-inside:avoid}
+ h2,h3,.dhead,.q{break-after:avoid}
+ .grid{grid-template-columns:1fr 1fr!important;gap:22px 18px!important}
+ .proj .stage{aspect-ratio:16/10;padding:6%}
+ .proj .cap strong{font-size:19px}.proj .cap>span{font-size:13px}
+ .pdet .t3{padding:22px 0}
+ .proj .stage{transform:none!important}
+ .scr img{opacity:0!important}.scr img.on{opacity:1!important;transform:none!important}
+ #work{break-before:page}
+ #printx{display:block}
+ .pdet{break-before:page}
+ .pdet .dhead{padding:28px 24px 36px;border-radius:14px}
+ .pdet .dbody{margin:18px 0 0;padding:0;max-width:none}
+ .pdet h3{margin:26px 0 10px;font-size:22px}
+ .pgal{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+ .pgal figure{margin:0;border-radius:10px;overflow:hidden;background:#eef1f6;box-shadow:0 0 0 1px var(--line)}
+ .pgal img{width:100%;height:auto;max-height:110mm;object-fit:cover;object-position:top}
+ .pgal figcaption{padding:6px 10px;font-size:12px;color:var(--ink2)}
+ .end{padding-block:40px;break-before:page}
+ a[href^="mailto"]{text-decoration:none}
+}
