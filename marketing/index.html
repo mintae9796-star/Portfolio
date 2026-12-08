@@ -188,9 +188,29 @@ dialog#lb p{color:#f1f1f3;text-align:center;margin:12px auto 0;font-size:15.5px}
 dialog#lb button{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:calc(env(safe-area-inset-right,0px) + 16px);width:46px;height:46px;border-radius:50%;border:0;background:var(--lemon);color:#111;font-size:22px;font-weight:800;cursor:pointer}
 @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 전체 페이지 보기 · PDF */
+.zoom.hasfull{position:relative}.zoom.hasfull::after{content:"전체 페이지 보기";position:absolute;right:10px;bottom:10px;padding:5px 11px;border-radius:999px;background:#111c;color:#fff;font-size:12.5px;font-weight:700}
+dialog#lb.full{width:min(1100px,94vw);max-height:90vh;overflow:auto;background:#fff;border-radius:10px}
+dialog#lb.full img{max-height:none;width:100%;height:auto;animation:none}
+dialog#lb.full p{position:sticky;bottom:0;margin:0;padding:10px;background:#111d}
+.pdfbtn{flex:none;border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:800;padding:6px 13px;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor;cursor:pointer}
+.pdfbtn:hover{background:var(--blue);color:#fff;box-shadow:none}
+.pdfbtn.big{margin-top:22px;font-size:16px;padding:12px 22px;color:var(--bg)}
+@media print{
+ @page{size:A4;margin:12mm}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ body{zoom:.82;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #bar,nav.top,#lb,.pdfbtn,body::before,.zoom.hasfull::after{display:none!important}
+ .js .rv.pre,.rv{opacity:1!important;transform:none!important}
+ section{padding-block:34px!important}
+ figure,.stat,.fs,.routine li,.ac,.bar,.chg li,.jobs li,.skills>div,.essay h3,.creatives,.ba{break-inside:avoid}
+ h2,h3,.kick{break-after:avoid}
+ #cv,#essay{break-before:page}
+}
 </style></head><body>
 <div id="bar" aria-hidden="true"></div>
-<nav class="top" aria-label="바로가기"><div class="in"><b>JUNG MINTAE</b><a href="#funnel">퍼널</a><a href="#routine">광고 운영</a><a href="#google">구글</a><a href="#meta">메타</a><a href="#auto">자동화</a><a href="#content">콘텐츠</a><a href="#side">개인 프로젝트</a><a href="#cv">이력</a><a href="#essay">자기소개서</a></div></nav>
+<nav class="top" aria-label="바로가기"><div class="in"><b>JUNG MINTAE</b><a href="#funnel">퍼널</a><a href="#routine">광고 운영</a><a href="#google">구글</a><a href="#meta">메타</a><a href="#auto">자동화</a><a href="#content">콘텐츠</a><a href="#side">개인 프로젝트</a><a href="#cv">이력</a><a href="#essay">자기소개서</a><button type="button" class="pdfbtn" data-pdf>PDF 저장</button></div></nav>
 
 <header class="hero hero-in"><div class="in">
  <p class="kick">PERFORMANCE MARKETER</p>
@@ -311,7 +331,7 @@ dialog#lb button{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);ri
    <p class="eff">채널·시안·위치별 본인확인당 비용을 한 표로</p></article>
   <article class="ac rv" style="--d:.08s"><h3>광고별 신청 분류</h3><div class="tags"><span>UTM</span><span>클릭 ID</span><span>신청 페이지</span></div>
    <dl><dt>전</dt><dd>어느 광고에서 온 고객인지 몰랐고, 주택담보 광고를 보고 와도 대출 종류를 다시 골라야 했습니다.</dd><dt class="after">후</dt><dd>광고 주소에 따라 대출 종류가 미리 선택되고, 채널·캠페인·광고가 신청과 함께 저장됩니다.</dd></dl>
-   <button class="zoom" type="button"><img src="img/cap-landing-pc.jpg" width="1440" height="760" alt="주택담보 광고로 들어온 신청 페이지 화면" loading="lazy"></button>
+   <button class="zoom hasfull" type="button" data-full="img/landing-main-full.jpg" data-fullcap="신청 페이지 전체 (PC) · 스크롤해서 보기"><img src="img/cap-landing-pc.jpg" width="1440" height="760" alt="주택담보 광고로 들어온 신청 페이지 화면" loading="lazy"></button>
    <p class="eff">광고 메시지와 실제 신청 상품의 차이를 확인</p></article>
   <article class="ac rv"><h3>고객 전화·문자 연결</h3><div class="tags"><span>안드로이드 앱</span><span>전산 연동</span></div>
    <button class="zoom" type="button" style="max-width:240px;margin:0 auto;border-radius:22px;border:6px solid var(--ink);background:var(--ink)"><img src="img/app-call.jpg" width="540" height="1102" alt="전화가 오면 폰에 뜨는 고객 창" loading="lazy" style="border-radius:16px"></button>
@@ -424,6 +444,7 @@ dialog#lb button{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);ri
 <footer><div class="in rv">
  <h2>함께 더 좋은 숫자를 만들고 싶습니다</h2>
  <a class="mail" href="mailto:mintae9796@icloud.com">mintae9796@icloud.com</a>
+ <p><button type="button" class="pdfbtn big" data-pdf>이력서·포트폴리오 PDF로 저장</button></p>
  <p style="margin-top:22px">수치는 회사 전산과 광고 관리자 자료를 집계한 것이며 고객 개인정보는 포함하지 않았습니다. 방문 통계를 위해 Google 애널리틱스(쿠키)를 사용합니다.</p>
 </div></footer>
 <dialog id="lb" aria-label="이미지 크게 보기"><button type="button" aria-label="닫기">×</button><img alt=""><p></p></dialog>
@@ -446,7 +467,13 @@ function tick(){const h=document.documentElement;$('#bar').style.transform='scal
 addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
 /* 크게 보기 */
 const lb=$('#lb');
-$$('.zoom').forEach(b=>b.addEventListener('click',()=>{const i=$('img',b),cap=b.closest('figure')?.querySelector('figcaption');$('img',lb).src=i.currentSrc||i.src;$('img',lb).alt=i.alt;$('p',lb).textContent=cap?cap.textContent:i.alt;lb.showModal()}));
-$('button',lb).onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+$$('.zoom').forEach(b=>b.addEventListener('click',()=>{const i=$('img',b),cap=b.closest('figure')?.querySelector('figcaption'),full=b.dataset.full;lb.classList.toggle('full',!!full);$('img',lb).src=full||i.currentSrc||i.src;$('img',lb).alt=i.alt;$('p',lb).textContent=full?b.dataset.fullcap:(cap?cap.textContent:i.alt);lb.showModal();lb.scrollTop=0}));
+$('button',lb).onclick=()=>lb.close();
+/* PDF 저장: 인쇄 창에서 'PDF로 저장' */
+let openD=[];
+addEventListener('beforeprint',()=>{$$('.pre').forEach(e=>e.classList.remove('pre'));$$('.cnt').forEach(e=>{e.textContent=(e.dataset.pre||'')+(+e.dataset.to).toLocaleString('ko-KR')+(e.dataset.post||'')});$$('img[loading=lazy]').forEach(i=>i.loading='eager');openD=$$('details:not([open])');openD.forEach(x=>x.open=true)});
+addEventListener('afterprint',()=>openD.forEach(x=>x.open=false));
+$$('[data-pdf]').forEach(b=>b.onclick=()=>{if(lb.open)lb.close();const imgs=$$('img');imgs.forEach(i=>i.loading='eager');Promise.race([Promise.all(imgs.map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r}))),new Promise(r=>setTimeout(r,4000))]).then(()=>print())});
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 </script>
 </body></html>

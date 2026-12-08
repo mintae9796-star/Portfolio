@@ -94,8 +94,8 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border:0;padding
 
 /* 전체 페이지 캡처: 보기 창 안에서 스크롤 */
 .view .vbox{max-height:76vh;overflow:auto;background:#eef1f6;overscroll-behavior:contain}
-.view .vbox img{max-height:none;object-fit:initial}
-.view.full .vbox img{width:100%;height:auto}
+.view .vbox img{max-height:76vh;object-fit:contain}
+.view.full .vbox img{width:100%;height:auto;max-height:none;object-fit:initial}
 .view{position:relative}.fullhint{display:none;position:absolute;top:12px;right:16px;padding:6px 12px;border-radius:999px;background:#0e1526d9;color:#fff;font-size:13px;pointer-events:none}.view.full .fullhint{display:block}
 .pdfbtn{border:0;background:transparent;color:inherit;font-size:15px;font-weight:700;padding:7px 14px;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor;cursor:pointer;transition:background .3s,color .3s}
 .pdfbtn:hover{background:var(--pt);color:#fff;box-shadow:none}
@@ -107,7 +107,7 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border:0;padding
  html{scroll-behavior:auto}
  *,*::before,*::after{animation:none!important;transition:none!important}
  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- #bar,.top,.wall,dialog,.pdfbtn,.btns,.go,.end p:last-of-type{display:none!important}
+ .qa summary i,#bar,.top,.wall,dialog,.pdfbtn,.btns,.go,.end p:last-of-type{display:none!important}
  .hero{min-height:0;padding:40px 0 34px}
  .hero::before{background:var(--night)}
  #rot::after,#rot::before,.cur::after,.cur::before{display:none!important}.c.off{visibility:visible!important}.typing .ln:last-child::after{display:none}
